@@ -1,20 +1,22 @@
 // ============================================================
-// mechanics/_choice.js — the shared picture-choice core used by recognize,
-// discriminate, comprehend and function. Enforces the LOCKED interaction rules
-// so every measured mechanic behaves identically:
-//   • two-tap: tap1 on a card = play THAT picture's English audio (not measured);
-//              tap2 on the same card = select (measured).
-//   • options rendered in bank order (NOT re-sorted — positions pre-randomized).
+// mechanics/_choice.js — the EXPLORE-ONLY picture-choice variant (v2 §1 split).
+// ⚠️ NOT for measured items. Measured recognize/discriminate/comprehend now use
+//    _measured-core.js (first-tap-selects + central target button) via
+//    path-choice / light-beam / scene-hide. Using two-tap on a MEASURED item is
+//    the exact validity bug the v2 redirect fixes (pre-hearing every option).
+//
+// This variant is used ONLY by UNMEASURED interactions (function / meet-explore),
+// where letting a tap play a picture's own name is legitimate — nothing is scored.
+//   • two-tap: tap1 on a card = play THAT picture's English audio (explore);
+//              tap2 on the same card = commit.
 //   • no_read: cards show a picture only — never the word as text.
-//   • after a CORRECT answer: no audio-repeat (Avnei-Yesod lesson).
-//   • zero punishment: wrong → Lumi patient/curious, "Let's listen again",
-//     correct card stays available, graded help. No X, no red, no fail sound.
+//   • zero punishment: wrong → Lumi patient/curious, correct stays available.
 //   • 🆘 help button → speaks help_he (a gentle meaning hint, not a translation).
 //
 // Config (opts): { item, lumi, emoji, help_he, promptAudio, gestureMood,
-//                  instructionKey, instructionHe, taskAudio, measured, celebrate,
-//                  onResolve(result) }
-// The host (engine) owns BKT ingest via onResolve; this file never touches BKT.
+//                  instructionHe, showInstruction, taskAudio, measured:false,
+//                  celebrate, onResolve(result), onDone }
+// The host owns any ingest via onResolve; this file never touches BKT.
 // ============================================================
 window.LumiChoice = (function () {
   'use strict';

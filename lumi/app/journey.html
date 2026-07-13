@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lumi · מסע החיות</title>
 <link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
 <style>
 /* ============================================================
    journey.html — the Animals lantern-path. Sunset DNA (tokens.css).
@@ -213,6 +214,8 @@
 .intro-title { font-size: 30px; font-weight: 800; color: #fff6ec; text-shadow: 0 2px 10px rgba(46,36,64,.6); }
 .intro-tag { font-size: 18px; color: #ffe8d2; max-width: 360px; line-height: 1.5; }
 .intro-tag .en { display: block; opacity: .8; font-size: 15px; margin-top: 4px; }
+.intro-parent { max-width: 380px; font-size: 13.5px; line-height: 1.6; color: var(--ink);
+  background: var(--panel); border-radius: var(--radius); padding: 12px 16px; box-shadow: var(--shadow-soft); }
 .intro-start { font-size: 20px; font-weight: 800; color: var(--dusk-deep);
   background: linear-gradient(160deg, var(--gold), var(--amber)); padding: 16px 44px; border-radius: 999px;
   box-shadow: var(--shadow-card); min-height: var(--touch); }
@@ -224,6 +227,100 @@
   animation: sparkFly .72s ease-out forwards; }
 @keyframes sparkFly { 0%{opacity:1; transform:translate(-50%,-50%) scale(1)}
   100%{opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3)} }
+
+/* ============================================================
+   v2 MEASURED-MECHANIC CHROME (shared by path-choice / light-beam / scene-hide)
+   The CENTRAL TARGET button replays the target word/chunk — options never speak
+   during measurement. First tap on an option SELECTS (the two-tap fix, §1).
+   ============================================================ */
+.measure { position: relative; flex: 1; width: 100%; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.measure-top { display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 6; }
+.measure-instr { font-size: 16px; font-weight: 700; color: #fff6ec; text-shadow: 0 1px 4px rgba(46,36,64,.55); }
+.target-btn { position: relative; min-width: 128px; height: 74px; padding: 0 28px; border-radius: 999px;
+  background: linear-gradient(160deg, var(--gold), var(--amber)); box-shadow: var(--shadow-card);
+  display: grid; place-items: center; color: var(--dusk-deep); }
+.target-ic { font-size: 38px; position: relative; z-index: 2; }
+.target-btn:active { transform: scale(.94); }
+.target-btn::after { content: ""; position: absolute; inset: -6px; border-radius: 999px;
+  border: 3px solid var(--lantern-glow); opacity: 0; }
+.target-btn.pinging::after { animation: tping .75s ease-out; }
+@keyframes tping { 0%{opacity:.85; transform:scale(1)} 100%{opacity:0; transform:scale(1.4)} }
+.measure-scene { position: relative; flex: 1; min-height: 0; }
+
+/* ---- path-choice: trails fork away, lead Lumi to the animal ---- */
+.paths { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+  gap: clamp(10px, 5vw, 30px); padding-bottom: 6px; }
+.paths .fork { position: absolute; bottom: -2px; inset-inline-start: 50%; transform: translateX(50%);
+  font-size: 26px; z-index: 4; filter: drop-shadow(0 0 12px var(--lantern-glow)); }
+.trail { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  transition: opacity .4s; }
+.trail-line { width: 6px; flex: 1; min-height: 34px; margin-bottom: 8px; border-radius: 6px; opacity: .5;
+  background: repeating-linear-gradient(180deg, var(--lantern-glow) 0 7px, transparent 7px 17px); }
+.trail-animal { width: clamp(84px, 22vw, 116px); height: clamp(84px, 22vw, 116px); border-radius: 26px;
+  background: var(--card); border: 3px solid var(--card-edge); box-shadow: var(--shadow-card);
+  display: grid; place-items: center; transition: transform .18s var(--ease), border-color .2s, box-shadow .3s; }
+.trail-animal:active { transform: scale(.95); }
+.ta-emoji { font-size: clamp(46px, 12vw, 64px); line-height: 1; }
+.trail-animal.armed { transform: translateY(-6px) scale(1.05); border-color: var(--gold); box-shadow: 0 0 22px 5px rgba(255,210,120,.5); }
+.trail-animal.soft { border-color: var(--peach); }
+.trail.chosen .trail-line { opacity: 1; }
+.trail.chosen .trail-animal { border-color: var(--sage); background: #f1faf1; }
+.paths.leading .trail:not(.chosen) { opacity: .45; }
+.trail.beckon .trail-animal { animation: beckon 1s ease-in-out infinite; border-color: var(--gold); }
+.trail.faded { opacity: .3; filter: grayscale(.6); pointer-events: none; }
+
+/* ---- light-beam: a night field of silhouettes; sweep a beam to find one ---- */
+.beam-scene { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; touch-action: none;
+  background: radial-gradient(120% 100% at 50% 120%, #2c2244 0%, #1d1730 70%, #171225 100%); }
+.beam { position: absolute; width: 190px; height: 190px; transform: translate(-50%,-50%); pointer-events: none;
+  border-radius: 50%; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255,240,190,.55), rgba(255,240,190,.14) 45%, transparent 70%); }
+.beam-animal { position: absolute; transform: translate(50%,-50%); width: clamp(64px,16vw,92px); height: clamp(64px,16vw,92px);
+  border-radius: 50%; display: grid; place-items: center; font-size: clamp(40px,10vw,58px);
+  opacity: .3; filter: grayscale(.75) brightness(.55); transition: opacity .25s, filter .25s, transform .2s; }
+.beam-animal.found { opacity: 1; filter: none; }
+.beam-animal.armed { transform: translate(50%,-50%) scale(1.14); }
+.beam-animal.chosen { opacity: 1; filter: none; }
+.beam-animal.soft { filter: none; opacity: 1; }
+.beam-animal.beckon { animation: beckon 1s ease-in-out infinite; }
+.beam-animal.faded { opacity: .1; }
+
+/* ---- scene-hide: peekers sit in a world (peeker styles from components.css) ---- */
+.hide-scene { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
+.hide-scene .scene-bg { border-radius: 20px; }
+
+/* ---- woven parent moment (§7) ---- */
+.parent-moment { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 8px; }
+.pm-badge { font-weight: 800; color: var(--dusk-deep); background: var(--gold); padding: 6px 16px; border-radius: 999px; }
+.pm-body { background: var(--panel); border-radius: var(--radius); padding: 14px 18px; max-width: 430px;
+  font-size: 15px; line-height: 1.65; color: var(--ink); box-shadow: var(--shadow-soft); }
+.pm-body b[lang="en"] { direction: ltr; unicode-bidi: isolate; }
+
+/* ---- produce self-listening loop (§6) ---- */
+.produce-loop { display: flex; gap: 16px; }
+.loop-btn { width: 74px; height: 74px; border-radius: 50%; font-size: 34px;
+  background: var(--card); box-shadow: var(--shadow-card); display: grid; place-items: center; }
+.loop-btn:disabled { opacity: .4; }
+.produce-actions { display: flex; gap: 14px; }
+.again-btn, .continue-btn { font-size: 16px; font-weight: 800; padding: 12px 22px; border-radius: 999px;
+  box-shadow: var(--shadow-card); min-height: 48px; }
+.again-btn { background: var(--card); color: var(--dusk-deep); }
+.continue-btn { background: linear-gradient(160deg, var(--gold), var(--amber)); color: var(--dusk-deep); }
+
+/* ---- transparent grown-ups evidence panel (§5) ---- */
+.peek-legend { font-size: 10px; color: var(--ink-soft); margin-bottom: 8px; line-height: 1.45; }
+.peek-word { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; font-size: 13px; }
+.pw-emoji { font-size: 18px; }
+.ev { font-size: 14px; filter: grayscale(1); opacity: .28; }
+.ev.on { filter: none; opacity: 1; }
+.pw-ctx { font-size: 11px; color: var(--ink-soft); margin-inline-start: auto; }
+.peek-foot { font-size: 10px; color: var(--ink-soft); margin-top: 8px; line-height: 1.45;
+  border-top: 1px solid #eadfce; padding-top: 6px; }
+
+/* ---- finale: a gate of light (§8) ---- */
+.finale-gate { font-size: 64px; z-index: 2; filter: drop-shadow(0 0 22px var(--lantern-glow)); animation: breathe 3s ease-in-out infinite; }
+.finale-map { font-size: 14px; color: #ffe8d2; z-index: 2; }
+.finale-parent b[lang="en"] { direction: ltr; unicode-bidi: isolate; }
 </style>
 </head>
 <body>
@@ -232,7 +329,7 @@
 <div class="app">
   <div class="journey-top">
     <div class="beat-label" id="beatLabel">מסע</div>
-    <button class="peek-toggle" id="peekToggle" type="button">מבט BKT</button>
+    <button class="peek-toggle" id="peekToggle" type="button">לַמְּבֻגָּרִים</button>
   </div>
   <div class="path" id="path" aria-hidden="true"></div>
   <div class="lumi-zone"><div id="lumi"></div></div>
@@ -246,8 +343,12 @@
   <div class="intro-lumi" id="introLumi"></div>
   <div class="intro-title">לוּמִי</div>
   <div class="intro-tag">
-    לוּמִי נִסְחַף רָחוֹק מֵהַבַּיִת. עִזְרוּ לוֹ לְהַדְלִיק אֶת הַפָּנָסִים וְלַחֲזוֹר.
-    <span class="en" lang="en">Every word lights the way</span>
+    לוּמִי מְחַפֵּשׂ שַׁעֲרֵי־אוֹר בְּעוֹלָם שֶׁל חַיּוֹת. כָּל מִלָּה שֶׁתְּגַלּוּ מְאִירָה פָּנָס וּפוֹתַחַת אֶת הַדֶּרֶךְ הָלְאָה.
+    <span class="en" lang="en">Every word opens the way</span>
+  </div>
+  <div class="intro-parent" lang="he">
+    <strong>לַהוֹרֶה (10 שְׁנִיּוֹת):</strong> הַיּוֹם לוּמִי יִפְגּוֹשׁ חַיּוֹת. אֵין צֹרֶךְ לְתַרְגֵּם —
+    תְּנוּ לַיֶּלֶד.ה לְהַקְשִׁיב לָאַנְגְּלִית, לְהַבִּיט בַּתְּמוּנָה וּלְנַסּוֹת.
   </div>
   <button class="intro-start" id="startBtn" type="button">▶ בּוֹאוּ נַתְחִיל</button>
 </div>
@@ -258,11 +359,13 @@
 <script src="js/lumi-character.js"></script>
 <script src="js/bkt.js"></script>
 <script src="js/resolve-practice.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/mechanics/_measured-core.js"></script>
 <script src="js/mechanics/_choice.js"></script>
 <script src="js/mechanics/meet.js"></script>
-<script src="js/mechanics/recognize.js"></script>
-<script src="js/mechanics/discriminate.js"></script>
-<script src="js/mechanics/comprehend.js"></script>
+<script src="js/mechanics/path-choice.js"></script>
+<script src="js/mechanics/light-beam.js"></script>
+<script src="js/mechanics/scene-hide.js"></script>
 <script src="js/mechanics/function.js"></script>
 <script src="js/mechanics/produce.js"></script>
 <script src="js/engine.js"></script>
@@ -270,8 +373,11 @@
 (function () {
   'use strict';
   var LEARNER = 'pilot-child';
-  // fresh start each load for the pilot so the whole path is demonstrable.
-  try { LumiBKT.reset(LEARNER); } catch (e) {}
+  // Persist across sittings (Meytal 13.7): BKT, contexts, reps & discriminate wins
+  // accrue day to day. A lantern in-progress resumes next session. ?reset=1 clears.
+  if (/[?&]reset=1/.test(location.search)) {
+    try { localStorage.removeItem('lumi-bkt-v1'); localStorage.removeItem('lumi-history-v1'); } catch (e) {}
+  }
 
   // QA-only: ?autoplay=1 auto-answers so the whole journey renders for review.
   if (/[?&]autoplay=1/.test(location.search)) window.LUMI_AUTOPLAY = true;
@@ -301,6 +407,45 @@
   }
 
   document.getElementById('startBtn').addEventListener('click', boot);
+
+  // ---- QA harness (?qa=path|beam|scene|produce|parent|finale) — render ONE
+  //      screen in isolation for headless screenshot verification. Not a child path.
+  function qaRender(which) {
+    document.getElementById('intro').classList.add('intro--hidden');
+    var D = window.LUMI_DATA, stage = document.getElementById('stage');
+    function find(dim, word) {
+      return D.items.filter(function (it) {
+        return it.subtopic === 'pets' && it.dimension === dim && it.target[0] === word;
+      })[0];
+    }
+    var reps = (D.reps || {});
+    lumiCtrl.setMood('listen');
+    if (which === 'path') {
+      LumiPathChoice.present(stage, { item: find('recognize','dog'), lumi: lumiCtrl, emoji: D.emoji,
+        reps: reps, targetRep: reps.dog[0], instructionHe: D.instructions.listen_and_choose.he, showInstruction: true,
+        onMeasured: function(){}, onDone: function(){} });
+    } else if (which === 'beam') {
+      LumiLightBeam.present(stage, { item: find('recognize','dog'), lumi: lumiCtrl, emoji: D.emoji,
+        reps: reps, targetRep: reps.dog[1], instructionHe: D.instructions.listen_and_choose.he, showInstruction: true,
+        onMeasured: function(){}, onDone: function(){} });
+    } else if (which === 'careful') {
+      LumiLightBeam.present(stage, { item: find('discriminate','dog'), lumi: lumiCtrl, emoji: D.emoji,
+        reps: reps, targetRep: reps.dog[2] || reps.dog[1], instructionHe: D.instructions.listen_and_choose.he, showInstruction: true,
+        onMeasured: function(){}, onDone: function(){} });
+    } else if (which === 'scene') {
+      LumiSceneHide.present(stage, { item: find('comprehend','dog'), lumi: lumiCtrl, emoji: D.emoji,
+        reps: reps, targetRep: reps.dog[0], instructionHe: D.instructions.find_it.he, showInstruction: true,
+        onMeasured: function(){}, onDone: function(){} });
+    } else if (which === 'produce') {
+      LumiProduce.present(stage, { item: find('produce','dog'), lumi: lumiCtrl, emoji: D.emoji, learnerId: LEARNER, onDone: function(){} });
+    } else if (which === 'parent') {
+      stage.innerHTML = '<div class="parent-moment" lang="he"><div class="pm-badge">רֶגַע לַהוֹרֶה</div>' +
+        '<p class="pm-body">בַּדֶּרֶךְ לַמִּטְבָּח שַׁאֲלוּ: <b lang="en">Where is the dog?</b> אֶפְשָׁר לְהַצְבִּיעַ עַל צַעֲצוּעַ.</p>' +
+        '<button class="btn-big">הַמְשִׁיכוּ ➜</button></div>';
+    }
+  }
+  var qa = (location.search.match(/[?&]qa=([a-z]+)/) || [])[1];
+  if (qa) { setTimeout(function () { qaRender(qa); }, 200); return; }
 
   // auto-boot when opened headless (?auto=1) for screenshot verification.
   if (/[?&]auto=1/.test(location.search)) setTimeout(boot, 300);

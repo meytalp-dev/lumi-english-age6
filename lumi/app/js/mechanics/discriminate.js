@@ -1,31 +1,7 @@
 // ============================================================
-// mechanics/discriminate.js — 🔀 same as recognize, but HARD distractors
-// (confusable_with; within-category near-pairs). Lumi listens "carefully".
-// Still MEASURED into the same WORD KC of target[0] (a tougher exposure that
-// consolidates mastery). Two-tap + zero-punishment via LumiChoice.
+// mechanics/discriminate.js — DEPRECATED shim (v2 redirect).
+// "Discriminate" (hard distractors) is now delivered as the MEASURED light-beam
+// mechanic (§3.2) — a 2nd visual context — carrying the two-tap fix. This shim
+// keeps the old name working; the engine calls LumiLightBeam directly.
 // ============================================================
-window.LumiDiscriminate = (function () {
-  'use strict';
-
-  function present(root, opts) {
-    var item = opts.item;
-    LumiChoice.present(root, {
-      item: item,
-      lumi: opts.lumi,
-      emoji: opts.emoji,
-      help_he: item.help_he,
-      promptAudio: item.prompt && item.prompt.audio_en,
-      gestureMood: 'listen',
-      instructionHe: opts.instructionHe,
-      showInstruction: opts.showInstruction,
-      measured: true,
-      celebrate: 'happy',
-      onResolve: function (r) {
-        opts.onMeasured({ dimension: 'discriminate', word: item.target[0], firstCorrect: r.firstCorrect });
-      },
-      onDone: opts.onDone,
-    });
-  }
-
-  return { present: present };
-})();
+window.LumiDiscriminate = { present: function (root, opts) { return LumiLightBeam.present(root, opts); } };

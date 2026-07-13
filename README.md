@@ -4,12 +4,12 @@
 
 A consumer (parent + child, no teacher) product that teaches **English to Hebrew-speaking 6-year-olds**, built on a proven Hebrew reading-engine ("Avnei Yesod"). Official English in Israel starts at grade 3 / age 8 — Lumi fills a real, documented gap.
 
-**Status (13 July 2026):** item bank built (Animals pilot, 85 items) + a first playable engine that consumes it. A visual/UX polish revision is **in progress** — the first cut looked too basic ("just audio + cards"); we are moving each dimension to its own distinct, polished mini-game world. **The mechanics on disk are still the basic version.**
+**Status (13 July 2026 · v2):** item bank built (Animals pilot, **93 items**, 14 discriminate) + a playable engine, now revised end-to-end after an expert review. Fixed a critical measurement-validity bug (two-tap), rebuilt the flow into short interleaved sessions with mastery accruing across days, and replaced the uniform 3-cards layout with **three genuinely-different measured mechanics**. **Visual polish is intentionally not done yet** (validity before polish), so some screens are still schematic.
 
 ---
 
 ## 🧭 For an external reviewer (e.g. GPT)
-Start here → **[`docs/GPT-consult-packet.md`](docs/GPT-consult-packet.md)** — a self-contained review packet: the locked pedagogy, the item-bank approach, what was built, the open design problem, and 8 focused questions. The full engine source is in **[`docs/code-appendix.md`](docs/code-appendix.md)**.
+Re-reviewing after the first round? Start with **[`docs/v2-changes-after-GPT-review.md`](docs/v2-changes-after-GPT-review.md)** — maps every review point to how it was addressed. Background: the original **[`docs/GPT-consult-packet.md`](docs/GPT-consult-packet.md)** (locked pedagogy, item-bank approach, 8 questions) and the full engine source in **[`docs/code-appendix.md`](docs/code-appendix.md)** (v2).
 
 ## 📂 What's here
 | Path | What |

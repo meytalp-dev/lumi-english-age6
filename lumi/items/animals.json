@@ -2093,6 +2093,271 @@
   "help_he": "לומי מחפש אריה"
  },
  {
+  "id": "animals.pets.discriminate.cat.01",
+  "topic": "animals",
+  "subtopic": "pets",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "cat"
+  ],
+  "measured": true,
+  "confusable_with": "cow",
+  "prompt": {
+   "audio_en": "cat",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "cow",
+    "correct": false
+   },
+   {
+    "img": "cat",
+    "correct": true
+   },
+   {
+    "img": "dog",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "phonetic /k/ onset near-pair (cow MET in farm)",
+  "help_he": "לומי מחפש חתול"
+ },
+ {
+  "id": "animals.pets.discriminate.fish.01",
+  "topic": "animals",
+  "subtopic": "pets",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "fish"
+  ],
+  "measured": true,
+  "confusable_with": "bird",
+  "prompt": {
+   "audio_en": "fish",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "bird",
+    "correct": false
+   },
+   {
+    "img": "cat",
+    "correct": false
+   },
+   {
+    "img": "fish",
+    "correct": true
+   }
+  ],
+  "distractor_rationale": "within-category; small-pet visual near-pair",
+  "help_he": "לומי מחפש דג"
+ },
+ {
+  "id": "animals.pets.discriminate.bird.01",
+  "topic": "animals",
+  "subtopic": "pets",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "bird"
+  ],
+  "measured": true,
+  "confusable_with": "bear",
+  "prompt": {
+   "audio_en": "bird",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "bird",
+    "correct": true
+   },
+   {
+    "img": "bear",
+    "correct": false
+   },
+   {
+    "img": "fish",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "phonetic /b/ onset near-pair (bear MET in wild)",
+  "help_he": "לומי מחפש ציפור"
+ },
+ {
+  "id": "animals.farm.discriminate.cow.01",
+  "topic": "animals",
+  "subtopic": "farm",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "cow"
+  ],
+  "measured": true,
+  "confusable_with": "pig",
+  "prompt": {
+   "audio_en": "cow",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "pig",
+    "correct": false
+   },
+   {
+    "img": "cow",
+    "correct": true
+   },
+   {
+    "img": "horse",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "within-category; farm-animal visual confusion",
+  "help_he": "לומי מחפש פרה"
+ },
+ {
+  "id": "animals.farm.discriminate.pig.01",
+  "topic": "animals",
+  "subtopic": "farm",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "pig"
+  ],
+  "measured": true,
+  "confusable_with": "sheep",
+  "prompt": {
+   "audio_en": "pig",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "pig",
+    "correct": true
+   },
+   {
+    "img": "sheep",
+    "correct": false
+   },
+   {
+    "img": "cow",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "within-category; farm-animal visual confusion",
+  "help_he": "לומי מחפש חזיר"
+ },
+ {
+  "id": "animals.farm.discriminate.sheep.01",
+  "topic": "animals",
+  "subtopic": "farm",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "sheep"
+  ],
+  "measured": true,
+  "confusable_with": "horse",
+  "prompt": {
+   "audio_en": "sheep",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "horse",
+    "correct": false
+   },
+   {
+    "img": "cow",
+    "correct": false
+   },
+   {
+    "img": "sheep",
+    "correct": true
+   }
+  ],
+  "distractor_rationale": "within-category; farm-animal visual confusion",
+  "help_he": "לומי מחפש כבשה",
+  "age_flag": true
+ },
+ {
+  "id": "animals.wild.discriminate.elephant.01",
+  "topic": "animals",
+  "subtopic": "wild",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "elephant"
+  ],
+  "measured": true,
+  "confusable_with": "bear",
+  "prompt": {
+   "audio_en": "elephant",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "bear",
+    "correct": false
+   },
+   {
+    "img": "elephant",
+    "correct": true
+   },
+   {
+    "img": "lion",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "within-category; big-wild-animal visual confusion",
+  "help_he": "לומי מחפש פיל"
+ },
+ {
+  "id": "animals.wild.discriminate.monkey.01",
+  "topic": "animals",
+  "subtopic": "wild",
+  "no_read": true,
+  "dimension": "discriminate",
+  "target": [
+   "monkey"
+  ],
+  "measured": true,
+  "confusable_with": "lion",
+  "prompt": {
+   "audio_en": "monkey",
+   "gesture": "lumi listens carefully",
+   "instruction_key": "listen_and_choose"
+  },
+  "options": [
+   {
+    "img": "monkey",
+    "correct": true
+   },
+   {
+    "img": "lion",
+    "correct": false
+   },
+   {
+    "img": "elephant",
+    "correct": false
+   }
+  ],
+  "distractor_rationale": "within-category; wild-animal visual confusion",
+  "help_he": "לומי מחפש קוף"
+ },
+ {
   "id": "animals.pets.comprehend.dog.01",
   "topic": "animals",
   "subtopic": "pets",
